@@ -12,7 +12,7 @@ link to the license and say whether you made changes.
 ## How to credit
 
 Alfahham, A. Validating Cloud Seeding Signatures from UAS-Based Glaciogenic Seeding: The 2025–2026
-Rainmaker Season. 2026. https://alfah13.github.io/alfahham-rainmaker-cloud-seeding-validation/
+Rainmaker Season. 2026. https://alfah13.github.io/rainmaker-cloud-seeding-validation/
 
 ## Material from others
 
