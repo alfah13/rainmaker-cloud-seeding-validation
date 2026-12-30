@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind Radar Assessment of the Pendleton Seeding Signatures</title>
+<style>
+@page { size: letter; margin: 0.35in 0.45in; }
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 1060px;
+  padding: 24px 32px 40px;
+  background: #fff;
+  color: #222;
+  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.45;
+}
+header {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #bbb;
+  margin-bottom: 20px;
+}
+h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #222;
+}
+.author { margin: 10px 0 0; font-size: 17px; font-weight: 700; color: #222; }
+.affiliation { margin: 4px 0 0; font-size: 14px; font-weight: 400; color: #222; padding-left: 1.5em; }
+.layout {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+.margin-col {
+  flex: 0 0 190px;
+  width: 190px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #333;
+}
+.margin-col h2, .margin-col h3 {
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 18px 0 6px;
+  padding: 0;
+  border: none;
+}
+.margin-col p { margin: 6px 0; text-indent: 0; text-align: left; }
+.margin-col a { color: #1f63a8; text-decoration: none; }
+.margin-col a:hover { text-decoration: underline; }
+.margin-col .toc { list-style: none; padding: 0; margin: 6px 0 14px; }
+.margin-col .toc li { margin: 0 0 5px; line-height: 1.35; padding-left: 14px; text-indent: -14px; }
+.margin-col .linkrow { display: block; margin: 6px 0; }
+.main-col h3.models { font-size: 17px; margin: 18px 0 4px; }
+.main-col .linkrow a { display: block; margin: 3px 0 3px 1.5em; color: #1f63a8; text-decoration: none; }
+.margin-col .linkrow a { display: block; margin: 0 0 8px; padding: 0; border: none; background: none; font-weight: 400; font-size: 13px; }
+.main-col {
+  flex: 1 1 760px;
+  min-width: 0;
+  max-width: 760px;
+}
+.main-col p { margin: 10px 0; text-align: justify; text-indent: 1.5em; }
+.main-col p.no-indent, .main-col p.keyline, .main-col p.small, .main-col p.slot { text-indent: 0; }
+h2 {
+  margin: 28px 0 12px;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #222;
+  padding: 0;
+  border: none;
+}
+h2:first-of-type { margin-top: 0; }
+h3 { font-size: 20px; margin: 24px 0 8px; }
+a { color: #1f63a8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.small, .note { color: #333; font-size: 14px; }
+.slot {
+  border: 2px dashed #b45309;
+  background: #fff8eb;
+  color: #7c3a06;
+  padding: 16px 18px;
+  border-radius: 6px;
+  font-size: 17px;
+  margin: 0 0 20px;
+  text-align: left;
+}
+.slot-inline {
+  border: 1.5px dashed #b45309;
+  background: #fff8eb;
+  color: #7c3a06;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+svg { display: block; width: 100%; height: auto; margin: 16px 0 8px; font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif; }
+svg text { fill: #222; }
+svg .count { font-size: 32px; font-weight: 700; }
+svg .step { font-size: 20px; font-weight: 600; }
+svg .note { fill: #333; font-size: 16px; }
+svg .unit { fill: #333; font-size: 13px; }
+.theirs { fill: #a9adb3; }
+.ours { fill: #257de0; }
+.cut { stroke: #999; stroke-dasharray: 5 5; }
+.key { display: inline-block; width: 16px; height: 16px; vertical-align: -2px; margin: 0 6px 0 0; border-radius: 2px; }
+.keyline { font-size: 17px; margin: 12px 0 4px; text-align: left; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; margin: 8px 0 16px; }
+caption { caption-side: top; text-align: left; font-size: 14px; line-height: 1.45; color: #222; padding: 0 0 8px; }
+th { text-align: left; color: #222; font-weight: 700; font-size: 14px; }
+th, td { padding: 6px 12px 6px 0; vertical-align: top; }
+thead th { border-top: 1px solid #222; border-bottom: 1px solid #222; }
+tbody tr:last-child td { border-bottom: 1px solid #222; }
+th:last-child, td:last-child { padding-right: 0; }
+td.amount, td.size, th.amount, th.size { white-space: nowrap; }
+td.source { min-width: 0; }
+figure { margin: 16px 0; text-align: center; }
+figure img { display: block; width: 100%; height: auto; margin: 0 auto; }
+figcaption { font-size: 14px; line-height: 1.45; color: #222; margin-top: 8px; text-align: left; }
+figcaption b { font-weight: 700; }
+.strip { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.strip figure { margin: 0 0 16px; }
+.callout { margin: 20px 0; }
+.callout p { text-align: justify; }
+.citation { font-size: 13px; line-height: 1.45; color: #333; margin: 18px 0 0; text-align: left; }
+@media screen and (max-width: 900px) {
+  body { padding: 20px; }
+  .layout { flex-direction: column; }
+  .margin-col { flex: none; width: 100%; max-width: 640px; }
+  .main-col { max-width: none; }
+  .strip { grid-template-columns: 1fr 1fr; }
+}
+@media screen and (max-width: 600px) {
+  h1 { font-size: 26px; }
+  .strip { grid-template-columns: 1fr; }
+}
+@media print {
+  body { max-width: none; padding: 0; font-size: 10.5px; line-height: 1.35; }
+  h1 { font-size: 22px; }
+  .author, .affiliation { font-size: 10.5px; }
+  .affiliation { padding-left: 1em; }
+  h2 { font-size: 14px; margin: 8px 0 4px; padding-top: 4px; }
+  h3 { font-size: 12px; }
+  p, .small, .note, figcaption, .keyline, .slot { font-size: 10.5px; }
+  .margin-col { font-size: 10px; }
+  .margin-col h2, .margin-col h3 { font-size: 10px; margin: 8px 0 3px; }
+  .slot { padding: 6px 8px; margin: 8px 0; }
+  header { padding-bottom: 8px; margin-bottom: 10px; }
+  svg { margin: 4px auto; width: 54%; }
+  td, th { line-height: 1.25; padding: 2px 8px 2px 0; }
+  th { font-size: 9.5px; }
+  table { font-size: 10.5px; }
+  .key { width: 10px; height: 10px; }
+  .keyline { margin: 4px 0 2px; }
+  .strip { gap: 10px; }
+  .strip figure img { max-height: 77px; width: auto; max-width: 100%; }
+  figure img { max-height: 140px; width: auto; max-width: 100%; }
+  .callout { padding: 0; margin: 6px 0; }
+  .citation { margin-top: 4px; padding-top: 4px; font-size: 10px; }
+  figure img { border: none; }
+  a { text-decoration: none; color: #191919; }
+  .layout { gap: 16px; }
+  .margin-col { flex-basis: 150px; width: 150px; }
+  .main-col { max-width: none; }
+  .strip { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .strip figure { margin: 0; }
+  .strip figcaption { font-size: 8.5px; }
+  .main-col h2 { font-size: 12.5px; margin: 6px 0 2px; padding: 0; }
+  table { font-size: 9px; line-height: 1.2; margin: 2px 0 4px; }
+  th, td { padding: 1px 6px 1px 0; }
+  td:first-child, th:first-child { width: 120px; }
+  .main-col figure { margin: 4px 0; }
+  .main-col figure img { max-height: 104px; width: auto; max-width: 100%; }
+  h1 { font-size: 18px; line-height: 1.15; }
+  .main-col p { margin: 3px 0; }
+  .margin-col .linkrow a { font-size: 10px; margin: 0 0 4px; }
+  .main-col h3.models, .main-col h3.models + p { display: inline; margin: 0 6px 0 0; font-size: 10px; }
+  .main-col .linkrow { display: inline; }
+  .main-col .linkrow a { display: inline; margin: 0 10px 0 0; font-size: 10px; }
+  .main-col figure img { max-height: 84px; }
+  caption { font-size: 10.5px; padding: 0 0 3px; }
+}
+
+.main-col p.abstract, .main-col p.keywords { text-indent: 0; }
+.main-col h3 { font-size: 16px; font-style: italic; font-weight: 400; margin: 16px 0 4px; }
+.main-col ul { margin: 6px 0 10px; padding-left: 1.4em; }
+.main-col li { margin: 4px 0; text-align: justify; }
+td.num, th.num { text-align: right; padding-left: 10px; }
+td.num { white-space: nowrap; }
+tr.total td { border-top: 1px solid #222; font-weight: 700; }
+tr.reference td { color: #555; font-style: italic; }
+table.results { font-size: 13px; }
+table.results th { font-size: 12px; vertical-align: bottom; }
+table.results th, table.results td { padding: 4px 0 4px 8px; }
+table.results th:first-child, table.results td:first-child { padding-left: 0; white-space: nowrap; }
+table.results td:nth-child(2) { white-space: nowrap; }
+ol.references { padding-left: 1.4em; font-size: 14px; }
+ol.references li { text-align: left; }
+@media print {
+  .main-col figure img.chart { max-height: none; width: 100%; }
+  table.results, table.results th { font-size: 8.5px; }
+  .main-col h3 { font-size: 10.5px; margin: 5px 0 1px; }
+  h2, h3 { break-after: avoid; }
+  .main-col li, ol.references { font-size: 10px; margin: 1px 0; }
+}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1>Blind Radar Assessment of the Pendleton Seeding Signatures</h1>
+<p class="author">A. Alfahham</p>
+<p class="affiliation">Independent Researcher</p>
+</div>
+</header>
+
+<div class="layout">
+<aside class="margin-col">
+<h2>Main Page</h2>
+<p><a href="index.html">Validating Cloud Seeding Signatures from UAS-Based Glaciogenic Seeding: The 2025–2026 Rainmaker Season</a></p>
+
+<h2>Contents</h2>
+<ul class="toc">
+<li><a href="#section-1">1. Introduction</a></li>
+<li><a href="#section-2">2. Data</a></li>
+<li><a href="#section-3">3. Methods</a></li>
+<li><a href="#section-4">4. Results</a></li>
+<li><a href="#section-5">5. Discussion and Limitations</a></li>
+</ul>
+
+<h2>Citations</h2>
+<p class="citation">Satrio, M.; Suski, K.; Matland, A.; Aikins, J.; Dobracki, A.; Wessel, C.; Decker, M. Radar-Observed Cloud Seeding Signatures from UAS-Based Glaciogenic Seeding: The 2025–2026 Rainmaker Season. <i>Atmosphere</i> <b>2026</b>, 17(11), 1093. <a href="https://doi.org/10.3390/atmos17111093">doi.org/10.3390/atmos17111093</a></p>
+</aside>
+
+<main class="main-col">
+<p class="abstract"><b>Abstract:</b> Satrio et al. (2026) report 71 radar-observed seeding signatures from the 2025–2026 Rainmaker season and state that their identification was not blind, because release timing and location were part of the attribution evidence. This assessment asks whether an automated search that uses no release time or location finds moving radar echoes shortly after the published releases more often than at random times. On 8 intensive observing periods (IOPs) of the Pendleton, Oregon (PDT) program, with 49 published release times and the KPDT radar, 16 releases had a matching echo. The same releases shifted to random times within each night matched 17.8 on average, and 67.5% of 1,000 random sets matched at least as many.</p>
+<p class="keywords"><b>Keywords:</b> glaciogenic seeding; NEXRAD; echo tracking; blind assessment; random-time comparison</p>
+
+<h2 id="section-1">1. Introduction</h2>
+<p>Satrio et al. (2026) identified seeding signatures manually: radar analysts drew polygons on each available radar elevation, and candidates without agreement among the analysts were excluded. The analysts knew release timing and location during review, so the authors note that identification was not blind. To allow independent examination against public radar and satellite data, the paper reports each IOP's start and end times (Table 2) and the release times relative to the IOP start (Table S1b). The signature polygons are archived with restricted access, and the release locations are not published.</p>
+<p>This page uses those published times for the PDT program. It asks one question: does a search that knows neither release times nor locations find a new moving echo within a fixed time after each published release more often than at random times in the same night?</p>
+
+<h2 id="section-2">2. Data</h2>
+<table>
+<caption><b>Table 1.</b> Data used in this assessment.</caption>
+<thead><tr><th>Data</th><th>Source</th><th>Use</th><th class="num">Amount</th></tr></thead>
+<tbody>
+<tr><td>Radar volumes</td><td>NEXRAD Level II, KPDT (Pendleton, Oregon); NOAA, Unidata archive on Amazon Web Services</td><td>Echo search</td><td class="num">1,296 volumes, 9 IOPs</td></tr>
+<tr><td>IOP times</td><td>Satrio et al. (2026), Table 2</td><td>Radar record for each night: IOP start to 3 h after IOP end</td><td class="num">9 IOPs</td></tr>
+<tr><td>Release times</td><td>Satrio et al. (2026), Table S1b: release start after IOP start, to the minute</td><td>Match rule and random-time comparison</td><td class="num">53 PDT signatures</td></tr>
+<tr><td>Range at first detection</td><td>Satrio et al. (2026), Table S1b</td><td>Range band for each night</td><td class="num">53 PDT signatures</td></tr>
+<tr><td>Not used</td><td>Release locations (not published); signature polygons (restricted access)</td><td>—</td><td class="num">—</td></tr>
+</tbody>
+</table>
+<p>Release times are given per signature, so a coordinated group of UAS flights counts as one release here. PDT-025 (23 January 2026; 69 volumes, 4 signatures) was used to set the match window. The other 8 PDT IOPs (1,227 volumes, 49 signatures) form the test.</p>
+
+<h2 id="section-3">3. Methods</h2>
+<h3>3.1. Radar Processing</h3>
+<p>Each volume was read with Py-ART. Gates were kept where the correlation coefficient was at least 0.70 and the along-ray texture (7 gates) of radial velocity, differential phase and differential reflectivity stayed within 7 m s<sup>−1</sup>, 40° and 4 dB. Sweeps at or below 7° were placed on a 0.5 km grid covering 160 km × 160 km around the radar; each cell holds the strongest filtered reflectivity among those sweeps.</p>
+<h3>3.2. Echo Search Without Release Information</h3>
+<p>Cells above 0 dBZ were treated as echo. Cells with echo in at least 40% of a night's volumes were treated as fixed echo and removed. Compact patches were cells where at least 40% of the surrounding 5 × 5 cells held echo, with an area of at least 2 km<sup>2</sup>. Patches were linked from volume to volume, nearest first, within 3 km plus the distance covered at 20 m s<sup>−1</sup> in half the time between volumes; a track could miss one volume. A track was kept as a moving echo if it lasted at least 4 volumes and travelled at least 4 km. The settings were the same on every night.</p>
+<h3>3.3. Match Rule</h3>
+<p>A release was matched when a kept moving echo was first seen more than 0 and at most 25 min after it, at a range from the radar between the night's smallest and largest published first-detection range, widened by 1 km on each side. The 25 min limit was chosen on PDT-025, which is therefore excluded from the test. On the 8 test nights, 43 of the 49 published times from release to first detection are 25 min or less (longest: 33 min).</p>
+<h3>3.4. Random-Time Comparison</h3>
+<p>In each of 1,000 random sets, all release times of a night moved together by one random shift, chosen so that every release and its 25 min window stayed inside that night's radar record. The main result is the number of releases matched over all 8 nights and the share of random sets that matched at least as many; a share under 5% was set in advance as the threshold for more than chance.</p>
+<h3>3.5. Pre-Specification</h3>
+<p>The rule was written after inspecting PDT-025 only and committed to version control before the test nights were run. Every night is reported, including those that do not support the paper.</p>
+
+<h2 id="section-4">4. Results</h2>
+<figure><img class="chart" src="blind_check.svg?v=2" alt="Three panels: PDT-025 with 5 moving echoes, PDT-032 with 322 moving echoes, and a histogram of releases matched at random times with the observed 16 marked"><figcaption><b>Figure 1.</b> (a) PDT-025, the night used to set the 25 min limit: 5 moving echoes kept, 4 of them first seen 13 to 23 min after the 4 releases. (b) PDT-032, the test night with the most releases (14): 322 moving echoes kept. Orange lines: published release times; dots: kept moving echoes at first sighting (blue: matched). (c) Releases matched on the 8 test nights (blue line: 16 of 49) and in 1,000 random-time sets (gray bars).</figcaption></figure>
+<table class="results">
+<caption><b>Table 2.</b> Results for each test night, KPDT radar; dates are IOP start dates (UTC). Volumes = radar volumes in the night's record. Range band = published first-detection range (widened by 1 km in the match rule). Echoes found = all tracked echoes; Kept = moving echoes (Section 3.2). Random ≥ observed = share of 1,000 random sets with at least as many matches.</caption>
+<thead><tr><th>IOP</th><th>Date</th><th class="num">Volumes</th><th class="num">Releases</th><th class="num">Range band (km)</th><th class="num">Echoes found</th><th class="num">Kept</th><th class="num">Kept in band</th><th class="num">Matched</th><th class="num">Random mean</th><th class="num">Random ≥ observed</th></tr></thead>
+<tbody>
+<tr><td>PDT-024</td><td>22 Jan 2026</td><td class="num">91</td><td class="num">5</td><td class="num">23–24</td><td class="num">405</td><td class="num">62</td><td class="num">2</td><td class="num">0</td><td class="num">0.25</td><td class="num">100%</td></tr>
+<tr><td>PDT-031</td><td>18 Feb 2026</td><td class="num">206</td><td class="num">3</td><td class="num">50–58</td><td class="num">1,270</td><td class="num">431</td><td class="num">54</td><td class="num">1</td><td class="num">1.77</td><td class="num">90%</td></tr>
+<tr><td>PDT-032</td><td>20 Feb 2026</td><td class="num">208</td><td class="num">14</td><td class="num">50–59</td><td class="num">1,046</td><td class="num">322</td><td class="num">45</td><td class="num">10</td><td class="num">7.16</td><td class="num">19%</td></tr>
+<tr><td>PDT-036</td><td>6 Mar 2026</td><td class="num">199</td><td class="num">2</td><td class="num">52–56</td><td class="num">765</td><td class="num">110</td><td class="num">13</td><td class="num">0</td><td class="num">0.47</td><td class="num">100%</td></tr>
+<tr><td>PDT-038</td><td>11 Mar 2026</td><td class="num">114</td><td class="num">3</td><td class="num">25–29</td><td class="num">634</td><td class="num">89</td><td class="num">5</td><td class="num">1</td><td class="num">0.36</td><td class="num">36%</td></tr>
+<tr><td>PDT-042</td><td>25 Mar 2026</td><td class="num">118</td><td class="num">8</td><td class="num">60–70</td><td class="num">417</td><td class="num">83</td><td class="num">20</td><td class="num">3</td><td class="num">2.65</td><td class="num">52%</td></tr>
+<tr><td>PDT-045</td><td>2 Apr 2026</td><td class="num">159</td><td class="num">13</td><td class="num">50–62</td><td class="num">904</td><td class="num">193</td><td class="num">37</td><td class="num">1</td><td class="num">5.05</td><td class="num">87%</td></tr>
+<tr><td>PDT-048</td><td>15 Apr 2026</td><td class="num">132</td><td class="num">1</td><td class="num">74</td><td class="num">371</td><td class="num">68</td><td class="num">3</td><td class="num">0</td><td class="num">0.09</td><td class="num">100%</td></tr>
+<tr class="total"><td>Total</td><td></td><td class="num">1,227</td><td class="num">49</td><td class="num"></td><td class="num">5,812</td><td class="num">1,358</td><td class="num">179</td><td class="num">16</td><td class="num">17.8</td><td class="num">67.5%</td></tr>
+</tbody>
+</table>
+<p>Over the 8 test nights, 16 of 49 releases had a matching echo. Random sets matched 17.8 on average (range 5 to 32), and 67.5% matched at least 16. The largest excess was on PDT-032 (10 matched, against 7.16 at random); 19% of its random sets did at least as well. On PDT-045, 1 of 13 releases matched, against 5.05 at random.</p>
+
+<h2 id="section-5">5. Discussion and Limitations</h2>
+<ul>
+<li>The search kept 62 to 431 moving echoes per night, against 5 on PDT-025. The paper describes PDT-025 as the clearest case because the cloud produced almost no natural radar echo (Satrio et al. 2026, Section 3.2).</li>
+<li>The match uses range from the radar in every direction, not the release locations, which are not published. The authors also used location, wind, height and shape.</li>
+<li>Only releases that already had a published signature are tested. The assessment asks whether a search without release times finds the same echoes, not how often seeding works.</li>
+<li>Shifted times stay within the same night, so this is not a comparison with unseeded days.</li>
+</ul>
+
+<p style="text-indent: 0"><b>Conflicts of Interest:</b> The author is not affiliated with Rainmaker Technology Corporation.</p>
+
+<h2>References</h2>
+<ol class="references">
+<li>Satrio, M.; Suski, K.; Matland, A.; Aikins, J.; Dobracki, A.; Wessel, C.; Decker, M. Radar-Observed Cloud Seeding Signatures from UAS-Based Glaciogenic Seeding: The 2025–2026 Rainmaker Season. <i>Atmosphere</i> <b>2026</b>, 17(11), 1093. <a href="https://doi.org/10.3390/atmos17111093">doi.org/10.3390/atmos17111093</a></li>
+<li>NOAA National Weather Service Radar Operations Center. NOAA Next Generation Radar (NEXRAD) Level II Base Data. NOAA National Centers for Environmental Information. <a href="https://doi.org/10.7289/V5W9574V">doi.org/10.7289/V5W9574V</a></li>
+<li>Helmus, J.J.; Collis, S.M. The Python ARM Radar Toolkit (Py-ART), a Library for Working with Weather Radar Data in the Python Programming Language. <i>J. Open Res. Softw.</i> <b>2016</b>, 4, e25. <a href="https://doi.org/10.5334/jors.119">doi.org/10.5334/jors.119</a></li>
+</ol>
+</main>
+</div>
+</body>
+</html>

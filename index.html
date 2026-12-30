@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validating Cloud Seeding Signatures from UAS-Based Glaciogenic Seeding: The 2025–2026 Rainmaker Season</title>
+<style>
+@page { size: letter; margin: 0.35in 0.45in; }
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 1060px;
+  padding: 24px 32px 40px;
+  background: #fff;
+  color: #222;
+  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.45;
+}
+header {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #bbb;
+  margin-bottom: 20px;
+}
+h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #222;
+}
+.author { margin: 10px 0 0; font-size: 17px; font-weight: 700; color: #222; }
+.affiliation { margin: 4px 0 0; font-size: 14px; font-weight: 400; color: #222; padding-left: 1.5em; }
+.layout {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+.margin-col {
+  flex: 0 0 190px;
+  width: 190px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #333;
+}
+.margin-col h2, .margin-col h3 {
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 18px 0 6px;
+  padding: 0;
+  border: none;
+}
+.margin-col p { margin: 6px 0; text-indent: 0; text-align: left; }
+.margin-col a { color: #1f63a8; text-decoration: none; }
+.margin-col a:hover { text-decoration: underline; }
+ol.references { padding-left: 1.4em; font-size: 14px; }
+ol.references li { text-align: left; }
+.margin-col .toc { list-style: none; padding: 0; margin: 6px 0 14px; }
+.margin-col .toc li { margin: 0 0 5px; line-height: 1.35; padding-left: 14px; text-indent: -14px; }
+.margin-col .toc li.sub { padding-left: 28px; font-size: 12.5px; }
+.margin-col .toc li.sub2 { padding-left: 42px; font-size: 12.5px; }
+.margin-col .linkrow { display: block; margin: 6px 0; }
+.main-col h3.models { font-size: 17px; margin: 18px 0 4px; }
+.main-col .linkrow a { display: block; margin: 3px 0 3px 1.5em; color: #1f63a8; text-decoration: none; }
+table.findings td:last-child, table.findings th:last-child { text-align: left; }
+table.tokens { font-size: 14px; }
+table.tokens th { text-wrap: balance; }
+table.tokens td:first-child { white-space: nowrap; }
+table.tokens th:not(:first-child), table.tokens td:not(:first-child) { text-align: right; }
+.main-col ol.proposals { margin: 6px 0 10px; padding-left: 1.6em; }
+.main-col ol.proposals li { margin: 4px 0; }
+.covers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 8px 0 4px; }
+.covers a { display: block; color: #1f63a8; text-decoration: none; font-size: 13px; line-height: 1.3; }
+.covers img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid #d0d0d0; border-radius: 3px; margin: 0 0 4px; }
+.margin-col .linkrow a { display: block; margin: 0 0 8px; padding: 0; border: none; background: none; font-weight: 400; font-size: 13px; }
+.main-col {
+  flex: 1 1 760px;
+  min-width: 0;
+  max-width: 760px;
+}
+.main-col p { margin: 10px 0; text-align: justify; text-indent: 1.5em; }
+.main-col p.no-indent, .main-col p.keyline, .main-col p.small, .main-col p.slot { text-indent: 0; }
+h2 {
+  margin: 28px 0 12px;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #222;
+  padding: 0;
+  border: none;
+}
+h2:first-of-type { margin-top: 0; }
+h3 { font-size: 20px; margin: 24px 0 8px; }
+a { color: #1f63a8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.small, .note { color: #333; font-size: 14px; }
+.slot {
+  border: 2px dashed #b45309;
+  background: #fff8eb;
+  color: #7c3a06;
+  padding: 16px 18px;
+  border-radius: 6px;
+  font-size: 17px;
+  margin: 0 0 20px;
+  text-align: left;
+}
+.slot-inline {
+  border: 1.5px dashed #b45309;
+  background: #fff8eb;
+  color: #7c3a06;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+svg { display: block; width: 100%; height: auto; margin: 16px 0 8px; font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif; }
+svg text { fill: #222; }
+svg .count { font-size: 32px; font-weight: 700; }
+svg .step { font-size: 20px; font-weight: 600; }
+svg .note { fill: #333; font-size: 16px; }
+svg .unit { fill: #333; font-size: 13px; }
+.theirs { fill: #a9adb3; }
+.ours { fill: #257de0; }
+.cut { stroke: #999; stroke-dasharray: 5 5; }
+.key { display: inline-block; width: 16px; height: 16px; vertical-align: -2px; margin: 0 6px 0 0; border-radius: 2px; }
+.keyline { font-size: 17px; margin: 12px 0 4px; text-align: left; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; margin: 8px 0 16px; }
+caption { caption-side: top; text-align: left; font-size: 14px; line-height: 1.45; color: #222; padding: 0 0 8px; }
+th { text-align: left; color: #222; font-weight: 700; font-size: 14px; }
+th, td { padding: 6px 12px 6px 0; vertical-align: top; }
+thead th { border-top: 1px solid #222; border-bottom: 1px solid #222; }
+tbody tr:last-child td { border-bottom: 1px solid #222; }
+th:last-child, td:last-child { text-align: right; padding-right: 0; }
+td.amount, td.size, th.amount, th.size { white-space: nowrap; }
+td.source { min-width: 0; }
+figure { margin: 16px 0; text-align: center; }
+figure img { display: block; width: 100%; height: auto; margin: 0 auto; }
+figcaption { font-size: 14px; line-height: 1.45; color: #222; margin-top: 8px; text-align: left; }
+figcaption b { font-weight: 700; }
+.callout { margin: 20px 0; }
+.callout p { text-align: justify; }
+.citation { font-size: 13px; line-height: 1.45; color: #333; margin: 18px 0 0; text-align: left; }
+@media screen and (max-width: 900px) {
+  body { padding: 20px; }
+  .layout { flex-direction: column; }
+  .margin-col { flex: none; width: 100%; max-width: 640px; }
+  .main-col { max-width: none; }
+}
+@media screen and (max-width: 600px) {
+  h1 { font-size: 26px; }
+}
+@media print {
+  body { max-width: none; padding: 0; font-size: 10.5px; line-height: 1.35; }
+  h1 { font-size: 22px; }
+  .author, .affiliation { font-size: 10.5px; }
+  .affiliation { padding-left: 1em; }
+  h2 { font-size: 14px; margin: 8px 0 4px; padding-top: 4px; }
+  h3 { font-size: 12px; }
+  p, .small, .note, figcaption, .keyline, .slot { font-size: 10.5px; }
+  .margin-col { font-size: 10px; }
+  .margin-col h2, .margin-col h3 { font-size: 10px; margin: 8px 0 3px; }
+  .slot { padding: 6px 8px; margin: 8px 0; }
+  header { padding-bottom: 8px; margin-bottom: 10px; }
+  svg { margin: 4px auto; width: 72%; }
+  td, th { line-height: 1.25; padding: 2px 8px 2px 0; }
+  th { font-size: 9.5px; }
+  table { font-size: 10.5px; }
+  .key { width: 10px; height: 10px; }
+  .keyline { margin: 4px 0 2px; }
+  figure img { max-height: 140px; width: auto; max-width: 100%; }
+  .callout { padding: 0; margin: 6px 0; }
+  .citation { margin-top: 4px; padding-top: 4px; font-size: 10px; }
+  figure img { border: none; }
+  a { text-decoration: none; color: #191919; }
+  .layout { gap: 16px; }
+  .margin-col { flex-basis: 150px; width: 150px; }
+  .main-col { max-width: none; }
+  .main-col h2 { font-size: 12.5px; margin: 6px 0 2px; padding: 0; }
+  table { font-size: 9px; line-height: 1.2; margin: 2px 0 4px; }
+  th, td { padding: 1px 6px 1px 0; }
+  td:first-child, th:first-child { width: 120px; }
+  .main-col figure { margin: 4px 0; }
+  .main-col figure img { max-height: 104px; width: auto; max-width: 100%; }
+  h1 { font-size: 18px; line-height: 1.15; }
+  .main-col p { margin: 3px 0; }
+  .margin-col .linkrow a { font-size: 10px; margin: 0 0 4px; }
+  .main-col h3.models { font-size: 10.5px; margin: 3px 0 1px; }
+  h2, h3 { break-after: avoid; }
+  figure, .covers, ol.proposals li, table.tokens { break-inside: avoid; }
+  .main-col ol.proposals, .main-col ol.proposals li { font-size: 10.5px; margin: 1px 0; }
+  .covers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 2px 0; }
+  .covers a { font-size: 8px; }
+  .covers img { margin: 0 0 1px; }
+  .main-col figure img { max-height: 190px; }
+  .main-col figure img.radar-panels { max-height: 250px; }
+  caption { font-size: 10.5px; padding: 0 0 3px; }
+}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1>Validating Cloud Seeding Signatures from UAS-Based Glaciogenic Seeding: The 2025–2026 Rainmaker Season</h1>
+<p class="author">A. Alfahham</p>
+<p class="affiliation">Independent Researcher</p>
+</div>
+</header>
+
+<div class="layout">
+<aside class="margin-col">
+<h2>Contents</h2>
+<ul class="toc">
+<li><a href="#section-1">1. Case Selection</a></li>
+<li><a href="#section-2">2. Data Sources</a></li>
+<li><a href="#section-3">3. Three-Dimensional Visualization</a></li>
+<li class="sub"><a href="models_methods.html">3.1. Methods</a></li>
+<li class="sub"><a href="#section-3-2">3.2. Interactive Three-Dimensional Models</a></li>
+<li class="sub2"><a href="models/PDT_3d_model.html">PDT-025, Oregon</a></li>
+<li class="sub2"><a href="models/BR_3d_model.html">BR-032, Idaho</a></li>
+<li class="sub2"><a href="models/UNS_3d_model.html">UNS-017, Utah</a></li>
+<li><a href="#section-4">4. Blind Assessment</a></li>
+<li class="sub"><a href="blind_check.html">Full results</a></li>
+<li><a href="#section-5">5. Radar Observations</a></li>
+<li><a href="#section-6">6. Satellite Observations</a></li>
+<li><a href="#section-7">7. Snow Cover Analysis</a></li>
+<li><a href="#section-8">8. Proposed Improvements</a></li>
+<li><a href="#section-9">9. Use of Generative AI</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+
+<h2>Citations</h2>
+<p class="citation">Satrio, M.; Suski, K.; Matland, A.; Aikins, J.; Dobracki, A.; Wessel, C.; Decker, M. Radar-Observed Cloud Seeding Signatures from UAS-Based Glaciogenic Seeding: The 2025–2026 Rainmaker Season. <i>Atmosphere</i> <b>2026</b>, 17(11), 1093. <a href="https://doi.org/10.3390/atmos17111093">doi.org/10.3390/atmos17111093</a></p>
+</aside>
+
+<main class="main-col">
+<p class="no-indent"><b>Summary:</b> From public archives alone, this study reproduces the paper's clearest case, PDT-025: the SS1 and SS2 radar echoes in KPDT NEXRAD data (<a href="#figure-2">Figure 2</a>, <a href="#section-5">Section 5</a>) and the hole-punch clouds after SS1 and SS2 in GOES-18 imagery (<a href="#figure-3">Figure 3</a>, <a href="#section-6">Section 6</a>), as the paper shows in its Figure 5. Three-dimensional models of PDT-025, BR-032 and UNS-017 show the radar echoes, aircraft tracks, FAA areas and estimated release areas over the terrain (<a href="#section-3">Section 3</a>). Beyond the paper, it finds only airliner-height traffic near the first hole, snow on the ground that was already there before the seeding (<a href="#figure-4">Figure 4</a>, <a href="#section-7">Section 7</a>), and, on 8 other Pendleton nights, no more radar matches after the published releases than at random times (<a href="#section-4">Section 4</a>).</p>
+<table class="findings">
+<caption><b>Table 1.</b> Results reproduced from the paper and results not in the paper.</caption>
+<thead><tr><th>Result</th><th>Data</th><th>In the paper</th></tr></thead>
+<tbody>
+<tr><td>Radar echoes after SS1 and SS2, PDT-025 (<a href="#figure-2">Figure 2</a>, <a href="#section-5">Section 5</a>)</td><td>KPDT NEXRAD Level II (NOAA)</td><td>Yes, Figure 5A–D</td></tr>
+<tr><td>Hole-punch clouds after SS1 and SS2 (<a href="#figure-3">Figure 3</a>, <a href="#section-6">Section 6</a>)</td><td>GOES-18 ABI band 2 (NOAA)</td><td>Yes, Figure 5A–D</td></tr>
+<tr><td>Aircraft within 15 km of the first hole: 3, all at 31,625 to 37,750 ft (<a href="#section-3">Section 3</a>)</td><td>adsb.lol flight tracks (ADS-B and MLAT)</td><td>No; the paper uses no ADS-B data</td></tr>
+<tr><td>Snow on the ground on 20 January 2026, before the seeding (<a href="#figure-4">Figure 4</a>, <a href="#section-7">Section 7</a>)</td><td>MODIS (NASA)</td><td>No; the paper has no snow-cover data or ground snow measurement</td></tr>
+<tr><td>Blind assessment: 16 of 49 releases matched, against 17.8 at random times (<a href="#section-4">Section 4</a>)</td><td>KPDT NEXRAD Level II (NOAA)</td><td>No</td></tr>
+</tbody>
+</table>
+
+<h2 id="section-1">1. Case Selection</h2>
+<p class="keyline"><span class="key" style="background:#a9adb3"></span>reported by the paper &nbsp;&nbsp; <span class="key" style="background:#257de0"></span>reconstructed here from public data</p>
+<svg viewBox="0 0 930 402" role="img" aria-label="Funnel from 484 UAS flights to 2 signatures with a satellite-observed hole-punch cloud"><g transform="scale(1 1.45)"><polygon class="theirs" points="10.0,2 320.0,2 232.3,35 97.7,35"/><polygon class="theirs" points="97.7,39 232.3,39 198.6,72 131.4,72"/><polygon class="theirs" points="131.4,76 198.6,76 198.6,109 131.4,109"/><polygon class="theirs" points="131.4,130 198.6,130 170.7,163 159.3,163"/><polygon class="ours" points="159.3,167 170.7,167 166.9,200 163.1,200"/><polygon class="ours" points="163.1,204 166.9,204 165.9,237 164.1,237"/><polygon class="ours" points="164.1,241 165.9,241 165.9,274 164.1,274"/></g><text x="392" y="37.7" text-anchor="end" class="count">484</text><text x="404" y="23.2" class="step">UAS flights in the 2025-2026 season</text><text x="404" y="44.9" class="note">one UAS flight burning silver iodide flares in cloud</text>
+<text x="392" y="91.3" text-anchor="end" class="count">210</text><text x="404" y="76.8" class="step">UAS flights in periods with a signature</text><text x="404" y="98.6" class="note">15 of 54 IOPs</text>
+<text x="392" y="145.0" text-anchor="end" class="count">105</text><text x="404" y="130.5" class="step">UAS flights linked to a radar signature</text><text x="404" y="152.2" class="note">the other 105 had no linked radar response</text>
+<line x1="10" x2="920" y1="178.3" y2="178.3" class="cut"/><text x="10" y="174.0" class="unit">flights above</text><text x="10" y="195.8" class="unit">signatures below</text>
+<text x="392" y="223.3" text-anchor="end" class="count">71</text><text x="404" y="208.8" class="step">radar signatures associated with seeding</text><text x="404" y="230.5" class="note">multiple UAS flights may yield one signature</text>
+<text x="392" y="276.9" text-anchor="end" class="count">12</text><text x="404" y="262.4" class="step">signatures reconstructed in 3D from public data</text><text x="404" y="284.2" class="note">3 IOPs: Oregon, Idaho, Utah</text>
+<text x="392" y="330.6" text-anchor="end" class="count">4</text><text x="404" y="316.1" class="step">signatures in one case, PDT-025</text><text x="404" y="337.8" class="note">Pendleton, Oregon, 23 January 2026</text>
+<text x="392" y="384.2" text-anchor="end" class="count">2</text><text x="404" y="369.8" class="step">signatures with a satellite-observed hole-punch cloud</text><text x="404" y="391.5" class="note">reported by the paper; reproduced here</text></svg>
+<p class="small"><b>Figure 1.</b> From 484 UAS flights to the 2 signatures with a satellite-observed hole-punch cloud. Widths are to scale within each unit: UAS flights above the dashed line, radar signatures below. This is not a success rate: some UAS flights were outside useful radar range or occurred in natural precipitation.</p>
+
+<h2 id="section-2">2. Data Sources</h2>
+<table>
+<caption><b>Table 2.</b> Sources for the three-dimensional data.</caption>
+<thead><tr><th>Layer</th><th>Source</th><th class="amount">Amount</th><th class="size">Size</th></tr></thead>
+<tbody>
+<tr><td>Radar reflectivity</td><td class="source">NEXRAD Level II weather radar (NOAA); blobs = touching 1 km cells at 10 dBZ or more, at least 8 cells (this study)</td><td class="amount">1,804 volumes, 3 radars</td><td class="size">7.9 GB</td></tr>
+<tr><td>Hole-punch cloud, cloud phase</td><td class="source">GOES-18 satellite (NOAA)</td><td class="amount">260 files</td><td class="size">281 MB</td></tr>
+<tr><td>Wind, cloud base, soil moisture</td><td class="source">HRRR weather model (NOAA)</td><td class="amount">560 files</td><td class="size">418 MB</td></tr>
+<tr><td>Terrain</td><td class="source">3DEP elevation, about 30 m (USGS)</td><td class="amount">37 files</td><td class="size">1.8 GB</td></tr>
+<tr><td>Surface imagery</td><td class="source">National Map orthoimagery (USGS)</td><td class="amount">3 pictures</td><td class="size">4.1 MB</td></tr>
+<tr><td>Aircraft tracks</td><td class="source">adsb.lol open flight tracks</td><td class="amount">46,568 positions, 613 aircraft</td><td class="size">11 GB</td></tr>
+<tr><td>Authorized flight areas</td><td class="source">FAA waivers issued to Rainmaker</td><td class="amount">3 of 13 waivers</td><td class="size">PDF</td></tr>
+<tr><td>Release times and heights</td><td class="source">Satrio et al. 2026, supplement</td><td class="amount">12 signatures</td><td class="size">tables</td></tr>
+</tbody>
+</table>
+
+<h2 id="section-3">3. Three-Dimensional Visualization</h2>
+<h3 class="models" id="section-3-1">3.1. Methods</h3>
+<p class="no-indent"><a href="models_methods.html">Data sources, processing and software versions</a>.</p>
+<h3 class="models" id="section-3-2">3.2. Interactive Three-Dimensional Models</h3>
+<p class="no-indent">Each model includes a Play control (about 5 to 15 s to load):</p>
+<div class="covers">
+<a href="models/PDT_3d_model.html"><img src="PDT_3d_model_cover.jpg" alt="PDT-025 model: radar echoes and FAA areas over aerial photo terrain near Pendleton, Oregon">PDT-025 — Oregon, 23 January 2026</a>
+<a href="models/BR_3d_model.html"><img src="BR_3d_model_cover.jpg" alt="BR-032 model: radar echoes and FAA areas over aerial photo terrain in Idaho">BR-032 — Idaho, 16 March 2026</a>
+<a href="models/UNS_3d_model.html"><img src="UNS_3d_model_cover.jpg" alt="UNS-017 model: radar echoes and FAA areas over aerial photo terrain in Utah">UNS-017 — Utah, 25 February 2026</a>
+</div>
+
+<h2 id="section-4">4. Blind Assessment</h2>
+<div class="callout">
+<p><b>Blind assessment: can radar alone identify seeding?</b> On 8 Pendleton nights with many moving echoes, 16 of 49 releases had a matching echo, compared with 17.8 at random times. <a href="blind_check.html">Full results</a>.</p>
+</div>
+
+<h2 id="section-5">5. Radar Observations</h2>
+<p>The paper shows PDT-025 in its Figure 5A–D with filtered KPDT reflectivity at four times. The same four times, rebuilt here from the public KPDT volumes, show the SS1 echo forming at the published first-echo distance and drifting southwest, and a new SS2 echo by 11:56 pm UTC.</p>
+<figure id="figure-2"><img class="radar-panels" src="PDT_KPDT_reflectivity_panels.png?v=3" alt="Four maps of KPDT reflectivity southwest of the radar: the SS1 echo at 10:46 and 11:22 pm UTC, the SS1 and SS2 echoes at 11:56 pm, and the SS2 echo at 12:31 am"><figcaption><b>Figure 2.</b> Filtered KPDT reflectivity (NOAA NEXRAD Level II), PDT-025, 23–24 January 2026 (UTC), at the times of the paper's Figure 5A–D. Labels mark moving echoes, with distances from the radar; the paper's maps use an arbitrary origin.</figcaption></figure>
+
+<h2 id="section-6">6. Satellite Observations</h2>
+<p>The paper shows the hole-punch clouds in GOES-18 visible imagery at nearly the same times as its radar panels (its Figure 5A–D). Figure 3 maps that imagery at those times in the frame of Figure 2: the hole after SS1 in panels (a) and (b), the hole after SS2 in panels (c) and (d).</p>
+<figure id="figure-3"><img class="radar-panels" src="PDT_goes18_hole_map.png?v=3" alt="Four grayscale maps of GOES-18 visible reflectance southwest of KPDT, with blue boxes around a dark hole southwest of the SS1 release area in panels a and b and southwest of the SS2 release area in panels c and d"><figcaption><b>Figure 3.</b> GOES-18 ABI band 2 visible reflectance (0.64 µm; NOAA), PDT-025, 23–24 January 2026 (UTC), at the times of the paper's Figure 5A–D. Gray shading is the reflectance factor minus the median of the view, so a cloud hole is darker; blue boxes mark the darkest patch in each hole's search area, and red rings mark estimated release areas from this study. Panel (d) is at 275 min instead of the paper's 296 min because the sun was too low later.</figcaption></figure>
+
+<h2 id="section-7">7. Snow Cover Analysis</h2>
+<p>The paper estimates the PDT-025 snowfall from radar alone, 15.21 acre-feet of water across the four signatures, and notes that without surface instruments it does not give a gauge-validated snowfall total. Figure 4 shows the ground under the hole tracks of Figure 3 in MODIS images, in the frame of Figures 2 and 3. Snow or ice already covered these hills on 20 January 2026, three days before the seeding. At the same ground elevations, the MODIS snow index near the tracks was 0.45 to 0.64 on 20 January 2026, against 0.35 to 0.51 more than 10 km away, and 0.74 to 0.80 on 24 January 2026, against 0.55 to 0.69. Spread over the four signatures' largest areas (97.9 km²), 15.21 acre-feet is about 0.19 mm of water, too little to separate in these images from the snow already there. The tracks mark where the cloud holes were, not where seeded snow would land, and the nearest weather station is 19 km from them. The snow on the ground therefore neither confirms nor rules out a seeding effect.</p>
+<figure id="figure-4"><img class="radar-panels" src="PDT_modis_snow_map.png?v=3" alt="Four false-colour MODIS maps southwest of KPDT on 14, 20, 24 and 28 January 2026: bare ground on 14 January, cyan snow under the hole tracks on 20 and 24 January, bare ground again on 28 January"><figcaption><b>Figure 4.</b> MODIS Terra corrected reflectance, bands 7-2-1 (NASA Worldview), PDT-025 area, before and after the 23 January 2026 seeding. Arrows show the drift of the hole-punch clouds of Figure 3 (white: SS1; yellow: SS2), and red rings mark estimated release areas of SS1 to SS4 from this study. The snow index is MOD10A1 version 6.1, 500 m, by Copernicus DEM elevation, as the median of cells within 3 km of the tracks against cells more than 10 km away.</figcaption></figure>
+
+<h2 id="section-8">8. Proposed Improvements</h2>
+<p class="no-indent">Proposed improvements to the analysis in Figure 1:</p>
+<ol class="proposals">
+<li><b>Physical modelling</b>, integrating other influences such as aircraft, weather and wind. Model each release's seeded plume, carried by the HRRR wind and growing and falling as ice, to predict where and when its echo should appear. A predicted position, rather than range alone, would test each signature against nearby natural echoes and against aircraft, which can also produce ice and hole-punch clouds when they cross supercooled cloud, and would test the 105 UAS flights without a linked signature.</li>
+<li><b>Further public data</b>, collected and integrated. Add other public observations of the same clouds: neighbouring NEXRAD radars, NOAA MRMS precipitation, radiosondes, surface weather stations and USDA SNOTEL snow sites; and the UAS flight tracks, which the paper does not publish.</li>
+</ol>
+
+<h2 id="section-9">9. Use of Generative AI</h2>
+<p>Claude Code (Anthropic; Claude Opus 5.5 and Claude Opus 5.6) and two open-weight models run locally, Muse Glimmer 1.5 30B and Qwen4 35B-A3B, wrote and revised the Python code for data retrieval, processing, analysis and figures, and drafted and edited the text of these pages. The author set the questions, the study design and the data choices. Every number reported here was computed by that code from the public archives or the paper's supplement, and automated tests check its key steps. The match rule of the blind assessment was committed before the search was run, and matches were made by the code applying that rule, not chosen by a person or a model. The models did not create or edit data. Table 3 lists the tokens each model used.</p>
+<!-- model token table start -->
+<table class="tokens">
+<caption><b>Table 3.</b> Tokens used by each model in this study, counted 30 December 2026, 12:11 pm EST. Author guidance words are the instructions each model was given; LLM output words are the words it wrote.</caption>
+<thead><tr><th>Model</th><th>LLM Output Words per Author Guidance Word</th><th>Input tokens</th><th>Output tokens</th><th>Author Guidance Words</th></tr></thead>
+<tbody>
+<tr><td>Claude Opus 5.5</td><td>46</td><td>316,291,798</td><td>1,380,279</td><td>3,704</td></tr>
+<tr><td>Claude Opus 5.6</td><td>51</td><td>13,252,269</td><td>68,142</td><td>272</td></tr>
+<tr><td>Muse Glimmer 1.5 30B</td><td>2</td><td>592,598</td><td>48,782</td><td>5,146</td></tr>
+<tr><td>Qwen4 35B-A3B</td><td>3</td><td>127,740</td><td>1,310</td><td>210</td></tr>
+</tbody>
+</table>
+<!-- model token table end -->
+
+<p style="text-indent: 0"><b>Conflicts of Interest:</b> The author is not affiliated with Rainmaker Technology Corporation.</p>
+
+<h2 id="references">References</h2>
+<ol class="references">
+<li>Satrio, M.; Suski, K.; Matland, A.; Aikins, J.; Dobracki, A.; Wessel, C.; Decker, M. Radar-Observed Cloud Seeding Signatures from UAS-Based Glaciogenic Seeding: The 2025–2026 Rainmaker Season. <i>Atmosphere</i> <b>2026</b>, 17(11), 1093. <a href="https://doi.org/10.3390/atmos17111093">doi.org/10.3390/atmos17111093</a></li>
+<li>NOAA National Weather Service Radar Operations Center. NOAA Next Generation Radar (NEXRAD) Level II Base Data. NOAA National Centers for Environmental Information. <a href="https://doi.org/10.7289/V5W9574V">doi.org/10.7289/V5W9574V</a></li>
+<li>Helmus, J.J.; Collis, S.M. The Python ARM Radar Toolkit (Py-ART), a Library for Working with Weather Radar Data in the Python Programming Language. <i>J. Open Res. Softw.</i> <b>2016</b>, 4, e25. <a href="https://doi.org/10.5334/jors.119">doi.org/10.5334/jors.119</a></li>
+<li>Schmit, T.J.; Griffith, P.; Gunshor, M.M.; Daniels, J.M.; Goodman, S.J.; Lebair, W.J. A Closer Look at the ABI on the GOES-R Series. <i>Bull. Am. Meteorol. Soc.</i> <b>2017</b>, 98(4), 681–698. <a href="https://doi.org/10.1175/BAMS-D-15-00230.1">doi.org/10.1175/BAMS-D-15-00230.1</a></li>
+<li>Dowell, D.C.; Alexander, C.R.; James, E.P.; Weygandt, S.S.; Benjamin, S.G.; Manikin, G.S.; Blake, B.T.; Brown, J.M.; Olson, J.B.; Hu, M.; Smirnova, T.G.; Ladwig, T.; Kenyon, J.S.; Ahmadov, R.; Turner, D.D.; Duda, J.D.; Alcott, T.I. The High-Resolution Rapid Refresh (HRRR): An Hourly Updating Convection-Allowing Forecast Model. Part I: Motivation and System Description. <i>Weather Forecast.</i> <b>2022</b>, 37(8), 1371–1395. <a href="https://doi.org/10.1175/WAF-D-21-0151.1">doi.org/10.1175/WAF-D-21-0151.1</a></li>
+<li>U.S. Geological Survey. 3D Elevation Program and The National Map. <a href="https://www.usgs.gov/3d-elevation-program">usgs.gov/3d-elevation-program</a></li>
+<li>adsb.lol. Open ADS-B flight-track data. <a href="https://adsb.lol">adsb.lol</a></li>
+<li>Federal Aviation Administration. Part 107 Waivers Issued. <a href="https://www.faa.gov/uas/commercial_operators/part_107_waivers/waivers_issued">www.faa.gov/uas/commercial_operators/part_107_waivers/waivers_issued</a></li>
+<li>NASA Earth Science Data and Information System (ESDIS). NASA Worldview. <a href="https://worldview.earthdata.nasa.gov">worldview.earthdata.nasa.gov</a></li>
+<li>Hall, D.K.; Riggs, G.A. MODIS/Terra Snow Cover Daily L3 Global 500m SIN Grid, Version 61. NASA National Snow and Ice Data Center Distributed Active Archive Center, <b>2021</b>. <a href="https://doi.org/10.5067/MODIS/MOD10A1.061">doi.org/10.5067/MODIS/MOD10A1.061</a></li>
+<li>European Space Agency. Copernicus DEM: Global and European Digital Elevation Model (GLO-30). <a href="https://doi.org/10.5270/ESA-c5d3d65">doi.org/10.5270/ESA-c5d3d65</a></li>
+</ol>
+</main>
+</div>
+</body>
+</html>

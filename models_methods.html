@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materials and Methods for the Three-Dimensional Models</title>
+<style>
+@page { size: letter; margin: 0.35in 0.45in; }
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 1060px;
+  padding: 24px 32px 40px;
+  background: #fff;
+  color: #222;
+  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.45;
+}
+header {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #bbb;
+  margin-bottom: 20px;
+}
+h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #222;
+}
+.author { margin: 10px 0 0; font-size: 17px; font-weight: 700; color: #222; }
+.affiliation { margin: 4px 0 0; font-size: 14px; font-weight: 400; color: #222; padding-left: 1.5em; }
+.layout {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+.margin-col {
+  flex: 0 0 190px;
+  width: 190px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #333;
+}
+.margin-col h2, .margin-col h3 {
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 18px 0 6px;
+  padding: 0;
+  border: none;
+}
+.margin-col p { margin: 6px 0; text-indent: 0; text-align: left; }
+.margin-col a { color: #1f63a8; text-decoration: none; }
+.margin-col a:hover { text-decoration: underline; }
+.margin-col .toc { list-style: none; padding: 0; margin: 6px 0 14px; }
+.margin-col .toc li { margin: 0 0 5px; line-height: 1.35; padding-left: 14px; text-indent: -14px; }
+.margin-col .linkrow { display: block; margin: 6px 0; }
+.main-col h3.models { font-size: 17px; margin: 18px 0 4px; }
+.main-col .linkrow a { display: block; margin: 3px 0 3px 1.5em; color: #1f63a8; text-decoration: none; }
+.margin-col .linkrow a { display: block; margin: 0 0 8px; padding: 0; border: none; background: none; font-weight: 400; font-size: 13px; }
+.main-col {
+  flex: 1 1 760px;
+  min-width: 0;
+  max-width: 760px;
+}
+.main-col p { margin: 10px 0; text-align: justify; text-indent: 1.5em; }
+.main-col p.no-indent, .main-col p.keyline, .main-col p.small, .main-col p.slot { text-indent: 0; }
+h2 {
+  margin: 28px 0 12px;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #222;
+  padding: 0;
+  border: none;
+}
+h2:first-of-type { margin-top: 0; }
+h3 { font-size: 20px; margin: 24px 0 8px; }
+a { color: #1f63a8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.small, .note { color: #333; font-size: 14px; }
+.slot {
+  border: 2px dashed #b45309;
+  background: #fff8eb;
+  color: #7c3a06;
+  padding: 16px 18px;
+  border-radius: 6px;
+  font-size: 17px;
+  margin: 0 0 20px;
+  text-align: left;
+}
+.slot-inline {
+  border: 1.5px dashed #b45309;
+  background: #fff8eb;
+  color: #7c3a06;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+svg { display: block; width: 100%; height: auto; margin: 16px 0 8px; font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif; }
+svg text { fill: #222; }
+svg .count { font-size: 32px; font-weight: 700; }
+svg .step { font-size: 20px; font-weight: 600; }
+svg .note { fill: #333; font-size: 16px; }
+svg .unit { fill: #333; font-size: 13px; }
+.theirs { fill: #a9adb3; }
+.ours { fill: #257de0; }
+.cut { stroke: #999; stroke-dasharray: 5 5; }
+.key { display: inline-block; width: 16px; height: 16px; vertical-align: -2px; margin: 0 6px 0 0; border-radius: 2px; }
+.keyline { font-size: 17px; margin: 12px 0 4px; text-align: left; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; margin: 8px 0 16px; }
+caption { caption-side: top; text-align: left; font-size: 14px; line-height: 1.45; color: #222; padding: 0 0 8px; }
+th { text-align: left; color: #222; font-weight: 700; font-size: 14px; }
+th, td { padding: 6px 12px 6px 0; vertical-align: top; }
+thead th { border-top: 1px solid #222; border-bottom: 1px solid #222; }
+tbody tr:last-child td { border-bottom: 1px solid #222; }
+th:last-child, td:last-child { padding-right: 0; }
+td.amount, td.size, th.amount, th.size { white-space: nowrap; }
+td.source { min-width: 0; }
+figure { margin: 16px 0; text-align: center; }
+figure img { display: block; width: 100%; height: auto; margin: 0 auto; }
+figcaption { font-size: 14px; line-height: 1.45; color: #222; margin-top: 8px; text-align: left; }
+figcaption b { font-weight: 700; }
+.strip { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.strip figure { margin: 0 0 16px; }
+.callout { margin: 20px 0; }
+.callout p { text-align: justify; }
+.citation { font-size: 13px; line-height: 1.45; color: #333; margin: 18px 0 0; text-align: left; }
+@media screen and (max-width: 900px) {
+  body { padding: 20px; }
+  .layout { flex-direction: column; }
+  .margin-col { flex: none; width: 100%; max-width: 640px; }
+  .main-col { max-width: none; }
+  .strip { grid-template-columns: 1fr 1fr; }
+}
+@media screen and (max-width: 600px) {
+  h1 { font-size: 26px; }
+  .strip { grid-template-columns: 1fr; }
+}
+@media print {
+  body { max-width: none; padding: 0; font-size: 10.5px; line-height: 1.35; }
+  h1 { font-size: 22px; }
+  .author, .affiliation { font-size: 10.5px; }
+  .affiliation { padding-left: 1em; }
+  h2 { font-size: 14px; margin: 8px 0 4px; padding-top: 4px; }
+  h3 { font-size: 12px; }
+  p, .small, .note, figcaption, .keyline, .slot { font-size: 10.5px; }
+  .margin-col { font-size: 10px; }
+  .margin-col h2, .margin-col h3 { font-size: 10px; margin: 8px 0 3px; }
+  .slot { padding: 6px 8px; margin: 8px 0; }
+  header { padding-bottom: 8px; margin-bottom: 10px; }
+  svg { margin: 4px auto; width: 54%; }
+  td, th { line-height: 1.25; padding: 2px 8px 2px 0; }
+  th { font-size: 9.5px; }
+  table { font-size: 10.5px; }
+  .key { width: 10px; height: 10px; }
+  .keyline { margin: 4px 0 2px; }
+  .strip { gap: 10px; }
+  .strip figure img { max-height: 77px; width: auto; max-width: 100%; }
+  figure img { max-height: 140px; width: auto; max-width: 100%; }
+  .callout { padding: 0; margin: 6px 0; }
+  .citation { margin-top: 4px; padding-top: 4px; font-size: 10px; }
+  figure img { border: none; }
+  a { text-decoration: none; color: #191919; }
+  .layout { gap: 16px; }
+  .margin-col { flex-basis: 150px; width: 150px; }
+  .main-col { max-width: none; }
+  .strip { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .strip figure { margin: 0; }
+  .strip figcaption { font-size: 8.5px; }
+  .main-col h2 { font-size: 12.5px; margin: 6px 0 2px; padding: 0; }
+  table { font-size: 9px; line-height: 1.2; margin: 2px 0 4px; }
+  th, td { padding: 1px 6px 1px 0; }
+  td:first-child, th:first-child { width: 120px; }
+  .main-col figure { margin: 4px 0; }
+  .main-col figure img { max-height: 104px; width: auto; max-width: 100%; }
+  h1 { font-size: 18px; line-height: 1.15; }
+  .main-col p { margin: 3px 0; }
+  .margin-col .linkrow a { font-size: 10px; margin: 0 0 4px; }
+  .main-col h3.models, .main-col h3.models + p { display: inline; margin: 0 6px 0 0; font-size: 10px; }
+  .main-col .linkrow { display: inline; }
+  .main-col .linkrow a { display: inline; margin: 0 10px 0 0; font-size: 10px; }
+  .main-col figure img { max-height: 84px; }
+  caption { font-size: 10.5px; padding: 0 0 3px; }
+}
+
+.main-col p.abstract, .main-col p.keywords { text-indent: 0; }
+.main-col h3 { font-size: 16px; font-style: italic; font-weight: 400; margin: 16px 0 4px; }
+.main-col ul { margin: 6px 0 10px; padding-left: 1.4em; }
+.main-col li { margin: 4px 0; text-align: justify; }
+td.num, th.num { text-align: right; padding-left: 10px; }
+td.num { white-space: nowrap; }
+tr.total td { border-top: 1px solid #222; font-weight: 700; }
+tr.reference td { color: #555; font-style: italic; }
+table.results { font-size: 13px; }
+table.results th { font-size: 12px; vertical-align: bottom; }
+table.results th, table.results td { padding: 4px 0 4px 8px; }
+table.results th:first-child, table.results td:first-child { padding-left: 0; white-space: nowrap; }
+table.results td:nth-child(2) { white-space: nowrap; }
+ol.references { padding-left: 1.4em; font-size: 14px; }
+ol.references li { text-align: left; }
+@media print {
+  .main-col figure img.chart { max-height: none; width: 100%; }
+  table.results, table.results th { font-size: 8.5px; }
+  .main-col h3 { font-size: 10.5px; margin: 5px 0 1px; }
+  h2, h3 { break-after: avoid; }
+  .main-col li, ol.references { font-size: 10px; margin: 1px 0; }
+}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1>Materials and Methods for the Three-Dimensional Models</h1>
+<p class="author">A. Alfahham</p>
+<p class="affiliation">Independent Researcher</p>
+</div>
+</header>
+
+<div class="layout">
+<aside class="margin-col">
+<h2>Main Page</h2>
+<p><a href="index.html">Validating Cloud Seeding Signatures from UAS-Based Glaciogenic Seeding: The 2025–2026 Rainmaker Season</a></p>
+
+<h2>Contents</h2>
+<ul class="toc">
+<li><a href="#section-1">1. Overview</a></li>
+<li><a href="#section-2">2. Materials</a></li>
+<li><a href="#section-3">3. Methods</a></li>
+<li><a href="#section-4">4. Software</a></li>
+<li><a href="#section-5">5. Limitations</a></li>
+</ul>
+
+<h2>Citations</h2>
+<p class="citation">Satrio, M.; Suski, K.; Matland, A.; Aikins, J.; Dobracki, A.; Wessel, C.; Decker, M. Radar-Observed Cloud Seeding Signatures from UAS-Based Glaciogenic Seeding: The 2025–2026 Rainmaker Season. <i>Atmosphere</i> <b>2026</b>, 17(11), 1093. <a href="https://doi.org/10.3390/atmos17111093">doi.org/10.3390/atmos17111093</a></p>
+</aside>
+
+<main class="main-col">
+<h2 id="section-1">1. Overview</h2>
+<p>Each model rebuilds one intensive observing period (IOP) of Satrio et al. (2026) in three dimensions from public data. Every radar volume is one time step; a time bar and a Play control step through the volumes at 1.5 s each. Every reading is drawn at the height where it was measured, in kilometres east and north of the radar and above sea level, with heights exaggerated 8 times. Each model is one standalone HTML file that runs in the browser without a server.</p>
+<table class="results">
+<caption><b>Table 1.</b> The three models. Each radar volume is one time step.</caption>
+<thead><tr><th>Model</th><th>Program</th><th>Radar</th><th>Time span (UTC)</th><th class="num">Volumes</th><th class="num">Signatures</th><th class="num">File size</th></tr></thead>
+<tbody>
+<tr><td><a href="models/PDT_3d_model.html">PDT-025</a></td><td>Pendleton, Oregon</td><td>KPDT</td><td>23 Jan 2026, 9:19 pm – 24 Jan 2026, 5:03 am</td><td class="num">54</td><td class="num">4</td><td class="num">57.9 MB</td></tr>
+<tr><td><a href="models/BR_3d_model.html">BR-032</a></td><td>Idaho</td><td>KSFX</td><td>16 Mar 2026, 9:47 am – 3:13 pm</td><td class="num">48</td><td class="num">5</td><td class="num">50.7 MB</td></tr>
+<tr><td><a href="models/UNS_3d_model.html">UNS-017</a></td><td>Utah</td><td>KGJX</td><td>25 Feb 2026, 8:40 am – 12:35 pm</td><td class="num">28</td><td class="num">3</td><td class="num">58.5 MB</td></tr>
+</tbody>
+</table>
+
+<h2 id="section-2">2. Materials</h2>
+<table>
+<caption><b>Table 2.</b> Materials: each layer of the models, its source and how it was drawn.</caption>
+<thead><tr><th>Layer</th><th>Source</th><th>Processing</th></tr></thead>
+<tbody>
+<tr><td>Radar echoes</td><td>NEXRAD Level II (NOAA), Unidata archive on Amazon Web Services</td><td>Gates kept with correlation coefficient ≥ 0.70 and along-ray texture of velocity, differential phase and differential reflectivity within 7 m s<sup>−1</sup>, 40° and 4 dB; each gate placed at its beam-centre height (4/3 Earth radius); gates averaged in 1 km × 1 km × 0.5 km cells and smoothed over 1 cell; touching cells at or above 10 dBZ form a blob; blobs under 8 cells (4 km<sup>3</sup>) dropped. Outer shell 10 dBZ, inner shell 20 dBZ. Blue: blob centre within a signature's published first-to-last echo distance (±3 km) while that signature is active.</td></tr>
+<tr><td>Radar beams</td><td>Radar site and tilts from the Level II files</td><td>Beam-centre height of the lowest 3 tilts.</td></tr>
+<tr><td>Published first-echo distance</td><td>Satrio et al. (2026), Table S1b</td><td>Ring at the published distance of the first echo, drawn at the release height.</td></tr>
+<tr><td>Release area (estimate)</td><td>This study, from Table S1b, HRRR wind and the FAA waiver areas</td><td>4,000 random draws per signature: the echo moves straight downwind from the release at the paper's echo speed, so the published first and last distances fix the release point up to a mirror image. Spreads: 15° in direction, 15% in speed, 4 min in timing, distances rounded to 0.5 km. Draws kept inside an FAA area; the ring encloses two standard deviations (about 86% of the draws). Shown while the flares burn: PDT-025 flare times published; others one flare of 8 min.</td></tr>
+<tr><td>Seeded air (estimate)</td><td>This study</td><td>The same draws carried downwind at the echo's published speed after the flares stop, until the echo ends.</td></tr>
+<tr><td>Wind</td><td>NOAA High-Resolution Rapid Refresh (HRRR), hourly analyses</td><td>Pressure level nearest the release height; one chevron per 5 m s<sup>−1</sup>.</td></tr>
+<tr><td>Terrain</td><td>USGS 3D Elevation Program (3DEP), 1 arc-second</td><td>500 m contours; vertical exaggeration 8×.</td></tr>
+<tr><td>Ground photo</td><td>USGS National Map orthoimagery (NAIP)</td><td>Draped on the terrain.</td></tr>
+<tr><td>GOES-18 visible (PDT-025 only)</td><td>NOAA GOES-18 ABI band 2 (0.64 µm), mesoscale sector</td><td>Image within 3 min of each radar volume (20 of 54 volumes, daylight); reflectance minus the median of the view, ±0.05.</td></tr>
+<tr><td>Airspace</td><td>FAA Part 107 waivers issued to Rainmaker</td><td>Operations areas from the ground to the waiver ceiling.</td></tr>
+<tr><td>Aircraft</td><td>adsb.lol open flight-track archive (ADS-B and MLAT)</td><td>Each aircraft's position nearest the radar volume (within 2 min), at GPS altitude, or pressure altitude where GPS is missing.</td></tr>
+</tbody>
+</table>
+
+<h2 id="section-3">3. Methods</h2>
+<h3>3.1. Data Retrieval</h3>
+<p>Radar volumes were downloaded for each IOP from its start to 3 h after its end (Table 2 of the paper). HRRR fields, GOES-18 files, elevation tiles and orthoimagery were downloaded for the same area and times from the public archives of NOAA and USGS. Flight tracks were read from the adsb.lol daily archives without unpacking them to disk.</p>
+<h3>3.2. One Coordinate Frame</h3>
+<p>All layers were placed in one frame centred on the radar: kilometres east and north, and height above sea level. Radar gates sit at their beam-centre height; aircraft at their reported altitude; ground layers on the 3DEP surface. Layers were matched to each radar volume: HRRR to the nearest hour, GOES-18 visible within 3 min, aircraft within 2 min.</p>
+<h3>3.3. Scene and Export</h3>
+<p>The scene was built with PyVista and VTK. For each radar volume, trame-vtk serialized the scene to vtk.js; geometry repeated between time steps is stored once. The serialized steps, the vtk.js viewer, the time bar, the legend and the data credits were written into one HTML file per model.</p>
+<h3>3.4. Checks</h3>
+<p>Tables are stored as Parquet. The code has 26 automated tests (pytest), one per behaviour, among them: two clumps of echo form two blobs and a speck is dropped; blob shells stay above the ground; weak and distant gates are not drawn; an echo moving straight away from the radar puts the release upwind of the first echo; a plane's nose points along its track; hatching stays inside the FAA area.</p>
+<h2 id="section-4">4. Software</h2>
+<table>
+<caption><b>Table 3.</b> Software. All code is Python; versions as installed.</caption>
+<thead><tr><th>Package</th><th class="num">Version</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Python</td><td class="num">3.13.18</td><td>All scripts; downloads with the standard library (urllib)</td></tr>
+<tr><td>Py-ART</td><td class="num">2.4.2</td><td>Reading NEXRAD Level II volumes</td></tr>
+<tr><td>NumPy</td><td class="num">2.6.0</td><td>Arrays and geometry</td></tr>
+<tr><td>SciPy</td><td class="num">1.18.1</td><td>Smoothing and labelling of echo cells</td></tr>
+<tr><td>pandas, PyArrow</td><td class="num">3.1.2, 27.0.0</td><td>Tables, stored as Parquet</td></tr>
+<tr><td>rasterio</td><td class="num">1.5.2</td><td>USGS 3DEP elevation tiles (GeoTIFF)</td></tr>
+<tr><td>netCDF4, pyproj</td><td class="num">1.7.6, 3.8.0</td><td>GOES-18 files and their satellite projection</td></tr>
+<tr><td>ecCodes</td><td class="num">2.51.0</td><td>HRRR fields (GRIB2)</td></tr>
+<tr><td>PyVista, VTK</td><td class="num">0.46.4, 9.5.2</td><td>Three-dimensional scene</td></tr>
+<tr><td>trame, trame-vtk, trame-vuetify</td><td class="num">3.12.0, 2.11.17, 3.3.0</td><td>Export of each time step to vtk.js; interactive pages</td></tr>
+<tr><td>Matplotlib, Pillow</td><td class="num">3.11.2, 13.0.0</td><td>Charts and pictures</td></tr>
+<tr><td>pytest</td><td class="num">9.2.0</td><td>Tests (26 pass)</td></tr>
+</tbody>
+</table>
+
+<h2 id="section-5">5. Limitations</h2>
+<ul>
+<li>Release areas are estimates; the paper publishes no release locations, and every estimate has a mirror-image solution.</li>
+<li>The PDT FAA area comes from a waiver dated after the case.</li>
+<li>HRRR wind is a model field, not a measurement.</li>
+<li>GOES-18 visible imagery exists only in daylight; BR-032 and UNS-017 were mostly at night.</li>
+<li>Heights are exaggerated 8 times; horizontal distances are true.</li>
+</ul>
+
+<p style="text-indent: 0"><b>Conflicts of Interest:</b> The author is not affiliated with Rainmaker Technology Corporation.</p>
+
+<h2>References</h2>
+<ol class="references">
+<li>Satrio, M.; Suski, K.; Matland, A.; Aikins, J.; Dobracki, A.; Wessel, C.; Decker, M. Radar-Observed Cloud Seeding Signatures from UAS-Based Glaciogenic Seeding: The 2025–2026 Rainmaker Season. <i>Atmosphere</i> <b>2026</b>, 17(11), 1093. <a href="https://doi.org/10.3390/atmos17111093">doi.org/10.3390/atmos17111093</a></li>
+<li>NOAA National Weather Service Radar Operations Center. NOAA Next Generation Radar (NEXRAD) Level II Base Data. NOAA National Centers for Environmental Information. <a href="https://doi.org/10.7289/V5W9574V">doi.org/10.7289/V5W9574V</a></li>
+<li>Dowell, D.C.; Alexander, C.R.; James, E.P.; Weygandt, S.S.; Benjamin, S.G.; Manikin, G.S.; Blake, B.T.; Brown, J.M.; Olson, J.B.; Hu, M.; Smirnova, T.G.; Ladwig, T.; Kenyon, J.S.; Ahmadov, R.; Turner, D.D.; Duda, J.D.; Alcott, T.I. The High-Resolution Rapid Refresh (HRRR): An Hourly Updating Convection-Allowing Forecast Model. Part I: Motivation and System Description. <i>Weather Forecast.</i> <b>2022</b>, 37(8), 1371–1395. <a href="https://doi.org/10.1175/WAF-D-21-0151.1">doi.org/10.1175/WAF-D-21-0151.1</a></li>
+<li>Schmit, T.J.; Griffith, P.; Gunshor, M.M.; Daniels, J.M.; Goodman, S.J.; Lebair, W.J. A Closer Look at the ABI on the GOES-R Series. <i>Bull. Am. Meteorol. Soc.</i> <b>2017</b>, 98(4), 681–698. <a href="https://doi.org/10.1175/BAMS-D-15-00230.1">doi.org/10.1175/BAMS-D-15-00230.1</a></li>
+<li>Helmus, J.J.; Collis, S.M. The Python ARM Radar Toolkit (Py-ART), a Library for Working with Weather Radar Data in the Python Programming Language. <i>J. Open Res. Softw.</i> <b>2016</b>, 4, e25. <a href="https://doi.org/10.5334/jors.119">doi.org/10.5334/jors.119</a></li>
+<li>Sullivan, C.B.; Kaszynski, A.A. PyVista: 3D Plotting and Mesh Analysis through a Streamlined Interface for the Visualization Toolkit (VTK). <i>J. Open Source Softw.</i> <b>2019</b>, 4, 1450. <a href="https://doi.org/10.21105/joss.01450">doi.org/10.21105/joss.01450</a></li>
+<li>U.S. Geological Survey. 3D Elevation Program and The National Map. <a href="https://www.usgs.gov/3d-elevation-program">usgs.gov/3d-elevation-program</a></li>
+<li>adsb.lol. Open ADS-B flight-track data. <a href="https://adsb.lol">adsb.lol</a></li>
+</ol>
+</main>
+</div>
+</body>
+</html>
