@@ -240,11 +240,11 @@ ol.references li { text-align: left; }
 </aside>
 
 <main class="main-col">
-<p class="abstract"><b>Abstract:</b> Satrio et al. (2026) report 71 radar-observed seeding signatures from the 2025–2026 Rainmaker season and state that their identification was not blind, because release timing and location were part of the attribution evidence. This assessment asks whether an automated search that uses no release time or location finds moving radar echoes shortly after the published releases more often than at random times. On 8 intensive observing periods (IOPs) of the Pendleton, Oregon (PDT) program, with 49 published release times and the KPDT radar, 16 releases had a matching echo. The same releases shifted to random times within each night matched 17.8 on average, and 67.5% of 1,000 random sets matched at least as many.</p>
+<p class="abstract"><b>Abstract:</b> Satrio et al. (2026) report 71 radar-observed seeding signatures from the 2025–2026 Rainmaker season and state that their identification was not blind, because release timing and location were part of the attribution evidence. This assessment asks whether an automated search that uses no release time or location finds moving radar echoes shortly after the published releases more often than at random times. On 8 intensive observing periods (IOPs) of the Pendleton, Oregon (PDT) program, with 49 published release times and the KPDT radar, 16 releases had a matching echo. With each night's release times shifted together by one random amount within the night, the same releases matched 17.8 on average, and 67.5% of 1,000 such sets matched at least as many.</p>
 <p class="keywords"><b>Keywords:</b> glaciogenic seeding; NEXRAD; echo tracking; blind assessment; random-time comparison</p>
 
 <h2 id="section-1">1. Introduction</h2>
-<p>Satrio et al. (2026) identified seeding signatures manually: radar analysts drew polygons on each available radar elevation, and candidates without agreement among the analysts were excluded. The analysts knew release timing and location during review, so the authors note that identification was not blind. To allow independent examination against public radar and satellite data, the paper reports each IOP's start and end times (Table 2) and the release times relative to the IOP start (Table S1b). The signature polygons are archived with restricted access, and the release locations are not published.</p>
+<p>Satrio et al. (2026) identified seeding signatures manually: radar analysts drew polygons on each available radar elevation, and candidates without agreement among the analysts were excluded. The analysts knew release timing and location during review, so the authors note that identification was not blind. To allow independent examination against public radar and satellite data, the paper reports each IOP's start and end times (the paper's Table 2) and the release times relative to the IOP start (Table S1b). The signature polygons are archived with restricted access, and exact release coordinates are not published.</p>
 <p>This page uses those published times for the PDT program. It asks one question: does a search that knows neither release times nor locations find a new moving echo within a fixed time after each published release more often than at random times in the same night?</p>
 
 <h2 id="section-2">2. Data</h2>
@@ -259,11 +259,11 @@ ol.references li { text-align: left; }
 <tr><td>Not used</td><td>Release locations (not published); signature polygons (restricted access)</td><td>—</td><td class="num">—</td></tr>
 </tbody>
 </table>
-<p>Release times are given per signature, so a coordinated group of UAS flights counts as one release here. PDT-025 (23 January 2026; 69 volumes, 4 signatures) was used to set the match window. The other 8 PDT IOPs (1,227 volumes, 49 signatures) form the test.</p>
+<p>Release times are given per signature, so a coordinated group of uncrewed aircraft (UAS) flights counts as one release here. PDT-025 (23 January 2026; 69 volumes, 4 signatures) was used to set the 25 min limit (Section 3.3). The other 8 PDT IOPs (1,227 volumes, 49 signatures) form the test.</p>
 
 <h2 id="section-3">3. Methods</h2>
 <h3>3.1. Radar Processing</h3>
-<p>Each volume was read with Py-ART. Gates were kept where the correlation coefficient was at least 0.70 and the along-ray texture (7 gates) of radial velocity, differential phase and differential reflectivity stayed within 7 m s<sup>−1</sup>, 40° and 4 dB. Sweeps at or below 7° were placed on a 0.5 km grid covering 160 km × 160 km around the radar; each cell holds the strongest filtered reflectivity among those sweeps.</p>
+<p>Each volume (one full radar scan) was read with Py-ART. Gates were kept where the correlation coefficient was at least 0.70, the reflectivity at least −20 dBZ, and the along-ray texture (7 gates) of radial velocity, differential phase and differential reflectivity stayed within 7 m s<sup>−1</sup>, 40° and 4 dB. Sweeps at or below 7° were placed on a 0.5 km grid covering 160 km × 160 km around the radar; each cell holds the strongest filtered reflectivity among those sweeps.</p>
 <h3>3.2. Echo Search Without Release Information</h3>
 <p>Cells above 0 dBZ were treated as echo. Cells with echo in at least 40% of a night's volumes were treated as fixed echo and removed. Compact patches were cells where at least 40% of the surrounding 5 × 5 cells held echo, with an area of at least 2 km<sup>2</sup>. Patches were linked from volume to volume, nearest first, within 3 km plus the distance covered at 20 m s<sup>−1</sup> in half the time between volumes; a track could miss one volume. A track was kept as a moving echo if it lasted at least 4 volumes and travelled at least 4 km. The settings were the same on every night.</p>
 <h3>3.3. Match Rule</h3>
@@ -271,7 +271,7 @@ ol.references li { text-align: left; }
 <h3>3.4. Random-Time Comparison</h3>
 <p>In each of 1,000 random sets, all release times of a night moved together by one random shift, chosen so that every release and its 25 min window stayed inside that night's radar record. The main result is the number of releases matched over all 8 nights and the share of random sets that matched at least as many; a share under 5% was set in advance as the threshold for more than chance.</p>
 <h3>3.5. Pre-Specification</h3>
-<p>The rule was written after inspecting PDT-025 only and committed to version control before the test nights were run. Every night is reported, including those that do not support the paper.</p>
+<p>The rule was written after inspecting PDT-025 only and committed to version control before the test nights were searched. Every night is reported.</p>
 
 <h2 id="section-4">4. Results</h2>
 <figure><img class="chart" src="blind_check.svg?v=2" alt="Three panels: PDT-025 with 5 moving echoes, PDT-032 with 322 moving echoes, and a histogram of releases matched at random times with the observed 16 marked"><figcaption><b>Figure 1.</b> (a) PDT-025, the night used to set the 25 min limit: 5 moving echoes kept, 4 of them first seen 13 to 23 min after the 4 releases. (b) PDT-032, the test night with the most releases (14): 322 moving echoes kept. Orange lines: published release times; dots: kept moving echoes at first sighting (blue: matched). (c) Releases matched on the 8 test nights (blue line: 16 of 49) and in 1,000 random-time sets (gray bars).</figcaption></figure>
@@ -290,7 +290,7 @@ ol.references li { text-align: left; }
 <tr class="total"><td>Total</td><td></td><td class="num">1,227</td><td class="num">49</td><td class="num"></td><td class="num">5,812</td><td class="num">1,358</td><td class="num">179</td><td class="num">16</td><td class="num">17.8</td><td class="num">67.5%</td></tr>
 </tbody>
 </table>
-<p>Over the 8 test nights, 16 of 49 releases had a matching echo. Random sets matched 17.8 on average (range 5 to 32), and 67.5% matched at least 16. The largest excess was on PDT-032 (10 matched, against 7.16 at random); 19% of its random sets did at least as well. On PDT-045, 1 of 13 releases matched, against 5.05 at random.</p>
+<p>Over the 8 test nights, 16 of 49 releases had a matching echo. Random sets matched 17.8 on average (range 5 to 32), and 67.5% matched at least 16. On PDT-032, 10 of 14 releases matched, against 7.16 on average in the random sets; 19% of its random sets matched at least 10. On PDT-045, 1 of 13 releases matched, against 5.05 on average.</p>
 
 <h2 id="section-5">5. Discussion and Limitations</h2>
 <ul>
